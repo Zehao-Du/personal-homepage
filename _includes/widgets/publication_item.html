@@ -3,12 +3,13 @@
     <h5 class="mt-0 mb-2">{{ item.title }}</h5>
     <p class="mb-1 small">{% include widgets/author_list.html authors=item.authors %}</p>
     <p class="mb-3 small">{{ item.pub_pre }}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
+    <div class="publication-body {% unless item.cover %}publication-body-text{% endunless %}">
     {% if item.cover %}
-    <a class="publication-figure d-block mb-3" href="{{ item.cover | relative_url }}" target="_blank" rel="noopener" aria-label="View full-size figure for {{ item.title | escape }}">
+    <a class="publication-figure d-block" href="{{ item.cover | relative_url }}" target="_blank" rel="noopener" aria-label="View full-size figure for {{ item.title | escape }}">
         <img src="{{ item.cover | relative_url }}" alt="{{ item.title | escape }} — method overview" class="publication-image" loading="lazy">
-        <span class="d-block small text-muted text-right mt-1">Click to view full size <i class="fas fa-expand-alt" aria-hidden="true"></i></span>
     </a>
     {% endif %}
+    <div class="publication-summary">
     <p class="mb-0 small text-muted">{{ item.abstract }}</p>
     {% if item.links.size > 0 %}
     <p class="small mt-2 mb-0 lh-125 abstract-links">
@@ -21,4 +22,6 @@
         {% endfor %}
     </p>
     {% endif %}
+    </div>
+    </div>
 </article>
